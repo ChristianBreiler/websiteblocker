@@ -1,4 +1,3 @@
-// check if the current site is blocked
 chrome.storage.local.get(["blockedSites", "blockingEnabled"], (result) => {
   const hostname = window.location.hostname;
   const blocked = result.blockedSites || [];
@@ -10,7 +9,6 @@ chrome.storage.local.get(["blockedSites", "blockingEnabled"], (result) => {
   }
 });
 
-// stop the current site from loading and replace the html content
 function blockPage(site) {
   window.stop();
   document.documentElement.innerHTML = `
